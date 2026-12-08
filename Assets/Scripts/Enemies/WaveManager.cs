@@ -39,6 +39,11 @@ namespace TowerDefense.Enemies
 
         private void OnDestroy()
         {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnGameStateChanged -= HandleGameStateChanged;
+            }
+
             if (Instance == this)
             {
                 Instance = null;
@@ -47,7 +52,22 @@ namespace TowerDefense.Enemies
 
         private void Start()
         {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnGameStateChanged += HandleGameStateChanged;
+            }
+
             StartCoroutine(WaveProgressionRoutine());
+        }
+
+        private void HandleGameStateChanged(GameState state)
+        {
+            if (state == GameState.GameOver || state == GameState.Won)
+            {
+                StopAllCoroutines();
+                _isSpawningWave = false;
+                _isWaveActive = false;
+            }
         }
 
         private void BuildPredefinedWaves()
@@ -159,6 +179,9 @@ namespace TowerDefense.Enemies
 
         private void SpawnEnemy(EnemyType type, List<Vector3> path)
         {
+            if (GameManager.Instance != null && (GameManager.Instance.CurrentState == GameState.GameOver || GameManager.Instance.CurrentState == GameState.Won))
+                return;
+
             GameObject enemyObj = new GameObject($"Enemy_{type}");
             Enemy enemy = enemyObj.AddComponent<Enemy>();
             enemy.Initialize(type, path);
@@ -173,6 +196,9 @@ namespace TowerDefense.Enemies
 
         public void SkipCountdownAndStartWave()
         {
+            if (GameManager.Instance != null && (GameManager.Instance.CurrentState == GameState.GameOver || GameManager.Instance.CurrentState == GameState.Won))
+                return;
+
             if (!IsWaveInProgress && _countdownTimer > 0)
             {
                 _countdownTimer = 0.1f;

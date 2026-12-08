@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -43,6 +44,7 @@ namespace TowerDefense.UI
         [SerializeField] private Button restartBtn;
 
         private Tower _currentSelectedTower;
+        private readonly Dictionary<TowerType, Text> _slotCostTexts = new Dictionary<TowerType, Text>();
 
         public void SetupInEditor(
             Text goldT, Text healthT, Text waveT, Text statusT,
@@ -90,6 +92,11 @@ namespace TowerDefense.UI
 
         private void OnDestroy()
         {
+            if (GameBalanceManager.Instance != null)
+            {
+                GameBalanceManager.Instance.OnTowerBalanceUpdated -= HandleTowerBalanceUpdated;
+            }
+
             if (Instance == this)
             {
                 Instance = null;
@@ -179,6 +186,13 @@ namespace TowerDefense.UI
                 TowerPlacementController.Instance.OnTowerDeselected += HideTowerInfo;
             }
 
+            CacheSlotCostTexts();
+            if (GameBalanceManager.Instance != null)
+            {
+                GameBalanceManager.Instance.OnTowerBalanceUpdated += HandleTowerBalanceUpdated;
+                RefreshAllSlotCosts();
+            }
+
             HideTowerInfo();
             if (endGamePanel != null)
             {
@@ -251,10 +265,10 @@ namespace TowerDefense.UI
             towerNameText = CreateUIText("TowerName", towerInfoPanel.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(280, 30), defaultFont, "Башня (Ур. 1)", 19, Color.white, TextAnchor.MiddleCenter);
             towerStatsText = CreateUIText("Stats", towerInfoPanel.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 10), new Vector2(260, 90), defaultFont, "Урон: 12\nКулдаун: 0.6с (DPS 20)\nДальность: 3.2", 14, new Color(0.85f, 0.9f, 0.95f), TextAnchor.UpperLeft);
 
-            upgradeBtn = CreateUIButton("UpgradeBtn", towerInfoPanel.transform, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(12, 12), new Vector2(130, 42), "Улучшить (80)", defaultFont, 14, new Color(0.2f, 0.6f, 0.85f));
+            upgradeBtn = CreateUIButton("UpgradeBtn", towerInfoPanel.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(0, 0), new Vector2(12, 12), new Vector2(130, 42), "Улучшить (80)", defaultFont, 14, new Color(0.2f, 0.6f, 0.85f));
             upgradeBtnText = upgradeBtn.GetComponentInChildren<Text>();
 
-            sellBtn = CreateUIButton("SellBtn", towerInfoPanel.transform, new Vector2(0.5f, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-12, 12), new Vector2(130, 42), "Продать (70)", defaultFont, 14, new Color(0.8f, 0.3f, 0.25f));
+            sellBtn = CreateUIButton("SellBtn", towerInfoPanel.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-12, 12), new Vector2(130, 42), "Продать (70)", defaultFont, 14, new Color(0.8f, 0.3f, 0.25f));
             sellBtnText = sellBtn.GetComponentInChildren<Text>();
 
             // EndGamePanel
@@ -430,8 +444,53 @@ namespace TowerDefense.UI
                 if (upgradeBtn != null) upgradeBtn.gameObject.SetActive(false);
             }
 
-            int refund = Mathf.RoundToInt((tower.BaseCost + (tower.Level - 1) * tower.UpgradeCost) * 0.7f);
+            int refund = tower.GetSellRefund();
             if (sellBtnText != null) sellBtnText.text = $"Продать (+{refund})";
+        }
+
+        private void CacheSlotCostTexts()
+        {
+            _slotCostTexts.Clear();
+            if (zoneEPanel == null) return;
+
+            foreach (TowerType type in Enum.GetValues(typeof(TowerType)))
+            {
+                Transform costTf = zoneEPanel.transform.Find($"Slot_{type}/Cost/CostText");
+                if (costTf != null)
+                {
+                    Text costText = costTf.GetComponent<Text>();
+                    if (costText != null)
+                    {
+                        _slotCostTexts[type] = costText;
+                    }
+                }
+            }
+        }
+
+        private void RefreshAllSlotCosts()
+        {
+            if (GameBalanceManager.Instance == null) return;
+            foreach (var kvp in _slotCostTexts)
+            {
+                TowerConfig cfg = GameBalanceManager.Instance.GetTowerConfig(kvp.Key);
+                if (cfg != null && kvp.Value != null)
+                {
+                    kvp.Value.text = cfg.cost.ToString();
+                }
+            }
+        }
+
+        private void HandleTowerBalanceUpdated(TowerType type, TowerConfig cfg)
+        {
+            if (cfg != null && _slotCostTexts.TryGetValue(type, out Text costText) && costText != null)
+            {
+                costText.text = cfg.cost.ToString();
+            }
+
+            if (_currentSelectedTower != null && _currentSelectedTower.Type == type)
+            {
+                ShowTowerInfo(_currentSelectedTower);
+            }
         }
 
         public void HideTowerInfo()

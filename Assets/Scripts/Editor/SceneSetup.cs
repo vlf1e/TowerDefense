@@ -224,10 +224,10 @@ namespace TowerDefense.Editor
             Text towerNameText = CreateUIText("TowerName", towerInfoPanel.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(280, 30), defaultFont, "Башня (Ур. 1)", 19, Color.white, TextAnchor.MiddleCenter);
             Text towerStatsText = CreateUIText("Stats", towerInfoPanel.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 10), new Vector2(260, 90), defaultFont, "Урон: 12\nКулдаун: 0.6с (DPS 20)\nДальность: 3.2", 14, new Color(0.85f, 0.9f, 0.95f), TextAnchor.UpperLeft);
 
-            Button upgradeBtn = CreateUIButton("UpgradeBtn", towerInfoPanel.transform, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(12, 12), new Vector2(130, 42), "Улучшить (80)", defaultFont, 14, new Color(0.2f, 0.6f, 0.85f));
+            Button upgradeBtn = CreateUIButton("UpgradeBtn", towerInfoPanel.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(0, 0), new Vector2(12, 12), new Vector2(130, 42), "Улучшить (80)", defaultFont, 14, new Color(0.2f, 0.6f, 0.85f));
             Text upgradeBtnText = upgradeBtn.GetComponentInChildren<Text>();
 
-            Button sellBtn = CreateUIButton("SellBtn", towerInfoPanel.transform, new Vector2(0.5f, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-12, 12), new Vector2(130, 42), "Продать (70)", defaultFont, 14, new Color(0.8f, 0.3f, 0.25f));
+            Button sellBtn = CreateUIButton("SellBtn", towerInfoPanel.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-12, 12), new Vector2(130, 42), "Продать (70)", defaultFont, 14, new Color(0.8f, 0.3f, 0.25f));
             Text sellBtnText = sellBtn.GetComponentInChildren<Text>();
 
             // --- EndGamePanel ---
@@ -253,7 +253,7 @@ namespace TowerDefense.Editor
             Image bpImg = balancePanel.AddComponent<Image>();
             bpImg.color = new Color(0.1f, 0.12f, 0.17f, 0.98f);
 
-            CreateUIText("Title", balancePanel.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -25), new Vector2(400, 35), defaultFont, "⚙ РЕДАКТОР БАЛАНСА ХАРАКТЕРИСТИК", 20, new Color(1f, 0.8f, 0.3f), TextAnchor.MiddleCenter);
+            CreateUIText("Title", balancePanel.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-10, -25), new Vector2(450, 35), defaultFont, "⚙ РЕДАКТОР БАЛАНСА ХАРАКТЕРИСТИК", 19, new Color(1f, 0.8f, 0.3f), TextAnchor.MiddleCenter);
             Button closeBtn = CreateUIButton("CloseBtn", balancePanel.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-15, -15), new Vector2(35, 35), "✕", defaultFont, 18, new Color(0.8f, 0.25f, 0.25f));
 
             GameObject mainTabs = CreateUIObject("MainTabs", balancePanel.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -70), new Vector2(400, 40));
@@ -261,34 +261,35 @@ namespace TowerDefense.Editor
             Button tabEnemies = CreateUIButton("TabEnemies", mainTabs.transform, new Vector2(0.5f, 0), new Vector2(1, 1), new Vector2(0, 0), new Vector2(5, 0), new Vector2(-5, 0), "ВРАГИ", defaultFont, 16, new Color(0.25f, 0.3f, 0.38f));
 
             // Tower Group
-            GameObject towerGroup = CreateUIObject("TowerGroup", balancePanel.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 5), new Vector2(520, 310));
+            GameObject towerGroup = CreateUIObject("TowerGroup", balancePanel.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -16), new Vector2(520, 310));
             GameObject subTabsT = CreateUIObject("SubTabsT", towerGroup.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(480, 36));
-            Button bArch = CreateUIButton("BtnArcher", subTabsT.transform, new Vector2(0, 0), new Vector2(0.33f, 1), new Vector2(0, 0), Vector2.zero, new Vector2(-4, 0), "Стрелковая", defaultFont, 14, new Color(0.2f, 0.6f, 0.85f));
-            Button bFrost = CreateUIButton("BtnFrost", subTabsT.transform, new Vector2(0.33f, 0), new Vector2(0.66f, 1), new Vector2(0, 0), new Vector2(2, 0), new Vector2(-4, 0), "Ледяная", defaultFont, 14, new Color(0.25f, 0.35f, 0.45f));
-            Button bMort = CreateUIButton("BtnMortar", subTabsT.transform, new Vector2(0.66f, 0), new Vector2(1f, 1), new Vector2(0, 0), new Vector2(4, 0), Vector2.zero, "Мортира", defaultFont, 14, new Color(0.25f, 0.35f, 0.45f));
+            Button bArch = CreateUIButton("BtnArcher", subTabsT.transform, new Vector2(0, 0), new Vector2(0, 1), new Vector2(0, 0.5f), Vector2.zero, new Vector2(154, 0), "Стрелковая", defaultFont, 14, new Color(0.2f, 0.6f, 0.85f));
+            Button bFrost = CreateUIButton("BtnFrost", subTabsT.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(154, 0), "Ледяная", defaultFont, 14, new Color(0.25f, 0.35f, 0.45f));
+            Button bMort = CreateUIButton("BtnMortar", subTabsT.transform, new Vector2(1, 0), new Vector2(1, 1), new Vector2(1, 0.5f), Vector2.zero, new Vector2(154, 0), "Мортира", defaultFont, 14, new Color(0.25f, 0.35f, 0.45f));
 
             InputField tDmg = balanceUI.CreateInputFieldRow("DmgRow", towerGroup.transform, -65, "Урон за выстрел (Damage):", "12", defaultFont);
             InputField tCd = balanceUI.CreateInputFieldRow("CdRow", towerGroup.transform, -115, "Кулдаун атаки, сек (Cooldown):", "0.6", defaultFont);
             InputField tRange = balanceUI.CreateInputFieldRow("RangeRow", towerGroup.transform, -165, "Дальность стрельбы (Range):", "3.2", defaultFont);
-            InputField tCost = balanceUI.CreateInputFieldRow("CostRow", towerGroup.transform, -215, "Стоимость в золоте (Cost):", "100", defaultFont);
-            Text tDps = CreateUIText("DpsCalc", towerGroup.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -265), new Vector2(460, 26), defaultFont, "Расчетный DPS: 20.0 ед/сек", 15, Color.yellow, TextAnchor.MiddleCenter);
+            InputField tCost = balanceUI.CreateInputFieldRow("CostRow", towerGroup.transform, -215, "Стоимость в золоте (главная):", "100", defaultFont);
+            Text tDps = CreateUIText("DpsCalc", towerGroup.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -265), new Vector2(460, 26), defaultFont, "DPS: 20.0 | Мощь: 20.0 | Улучш: 80", 15, Color.yellow, TextAnchor.MiddleCenter);
 
             // Enemy Group
-            GameObject enemyGroup = CreateUIObject("EnemyGroup", balancePanel.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 5), new Vector2(520, 310));
+            GameObject enemyGroup = CreateUIObject("EnemyGroup", balancePanel.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -16), new Vector2(520, 310));
             GameObject subTabsE = CreateUIObject("SubTabsE", enemyGroup.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(480, 36));
-            Button bGrunt = CreateUIButton("BtnGrunt", subTabsE.transform, new Vector2(0, 0), new Vector2(0.33f, 1), new Vector2(0, 0), Vector2.zero, new Vector2(-4, 0), "Пехотинец", defaultFont, 14, new Color(0.85f, 0.35f, 0.25f));
-            Button bScout = CreateUIButton("BtnScout", subTabsE.transform, new Vector2(0.33f, 0), new Vector2(0.66f, 1), new Vector2(0, 0), new Vector2(2, 0), new Vector2(-4, 0), "Скаут", defaultFont, 14, new Color(0.25f, 0.35f, 0.45f));
-            Button bGolem = CreateUIButton("BtnGolem", subTabsE.transform, new Vector2(0.66f, 0), new Vector2(1f, 1), new Vector2(0, 0), new Vector2(4, 0), Vector2.zero, "Голем", defaultFont, 14, new Color(0.25f, 0.35f, 0.45f));
+            Button bGrunt = CreateUIButton("BtnGrunt", subTabsE.transform, new Vector2(0, 0), new Vector2(0, 1), new Vector2(0, 0.5f), Vector2.zero, new Vector2(154, 0), "Пехотинец", defaultFont, 14, new Color(0.85f, 0.35f, 0.25f));
+            Button bScout = CreateUIButton("BtnScout", subTabsE.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(154, 0), "Скаут", defaultFont, 14, new Color(0.25f, 0.35f, 0.45f));
+            Button bGolem = CreateUIButton("BtnGolem", subTabsE.transform, new Vector2(1, 0), new Vector2(1, 1), new Vector2(1, 0.5f), Vector2.zero, new Vector2(154, 0), "Голем", defaultFont, 14, new Color(0.25f, 0.35f, 0.45f));
 
-            InputField eHp = balanceUI.CreateInputFieldRow("HpRow", enemyGroup.transform, -65, "Здоровье (Max HP):", "80", defaultFont);
+            InputField eHp = balanceUI.CreateInputFieldRow("HpRow", enemyGroup.transform, -65, "Здоровье Max HP (главная):", "80", defaultFont);
             InputField eSpd = balanceUI.CreateInputFieldRow("SpeedRow", enemyGroup.transform, -115, "Скорость перемещения (Speed):", "1.5", defaultFont);
             InputField eRew = balanceUI.CreateInputFieldRow("RewardRow", enemyGroup.transform, -165, "Награда за убийство (Gold):", "20", defaultFont);
             InputField eDmg = balanceUI.CreateInputFieldRow("BaseDmgRow", enemyGroup.transform, -215, "Урон по базе C (Damage):", "1", defaultFont);
+            CreateUIText("ThreatCalc", enemyGroup.transform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -265), new Vector2(460, 26), defaultFont, "Угроза: 80.0 | Связь с башнями: x1.00", 15, Color.yellow, TextAnchor.MiddleCenter);
             enemyGroup.SetActive(false);
 
-            GameObject bottomBar = CreateUIObject("BottomBar", balancePanel.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(500, 48));
-            Button applyBtn = CreateUIButton("ApplyBtn", bottomBar.transform, new Vector2(0, 0), new Vector2(0.58f, 1), new Vector2(0, 0), Vector2.zero, new Vector2(-8, 0), "✔ ПРИМЕНИТЬ ИЗМЕНЕНИЯ", defaultFont, 16, new Color(0.2f, 0.65f, 0.3f));
-            Button resetBtn = CreateUIButton("ResetBtn", bottomBar.transform, new Vector2(0.58f, 0), new Vector2(1, 1), new Vector2(0, 0), new Vector2(8, 0), Vector2.zero, "↺ СБРОСИТЬ", defaultFont, 15, new Color(0.55f, 0.45f, 0.2f));
+            GameObject bottomBar = CreateUIObject("BottomBar", balancePanel.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(480, 48));
+            Button applyBtn = CreateUIButton("ApplyBtn", bottomBar.transform, new Vector2(0, 0), new Vector2(0, 1), new Vector2(0, 0.5f), Vector2.zero, new Vector2(280, 0), "✔ ПРИМЕНИТЬ ИЗМЕНЕНИЯ", defaultFont, 16, new Color(0.2f, 0.65f, 0.3f));
+            Button resetBtn = CreateUIButton("ResetBtn", bottomBar.transform, new Vector2(1, 0), new Vector2(1, 1), new Vector2(1, 0.5f), Vector2.zero, new Vector2(184, 0), "↺ СБРОСИТЬ", defaultFont, 15, new Color(0.55f, 0.45f, 0.2f));
 
             balanceUI.SetupInEditor(
                 balancePanel, closeBtn, tabTowers, tabEnemies, tabTowers.GetComponent<Image>(), tabEnemies.GetComponent<Image>(),

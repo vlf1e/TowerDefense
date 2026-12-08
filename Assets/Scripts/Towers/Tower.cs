@@ -18,9 +18,12 @@ namespace TowerDefense.Towers
         public float Range { get; private set; }
         public int BaseCost { get; private set; }
         public int UpgradeCost { get; private set; }
+        public int TotalInvestedGold { get; private set; }
+        public float SellRefundRatio { get; private set; } = 0.7f;
         public float SplashRadius { get; private set; }
         public float SlowFactor { get; private set; }
         public float SlowDuration { get; private set; }
+        public float ProjectileSpeed { get; private set; } = 14f;
         public AttackType AttackType { get; private set; }
 
         public TargetPriority Priority { get; set; } = TargetPriority.First;
@@ -38,6 +41,7 @@ namespace TowerDefense.Towers
 
             SetupVisuals();
             ApplyConfigFromBalanceManager();
+            TotalInvestedGold = BaseCost;
             CreateRangeIndicator();
 
             if (GameBalanceManager.Instance != null)
@@ -81,9 +85,11 @@ namespace TowerDefense.Towers
                 Range = cfg.range * (1f + (Level - 1) * 0.1f);
                 BaseCost = cfg.cost;
                 UpgradeCost = Mathf.RoundToInt(cfg.upgradeCost * levelMult);
+                SellRefundRatio = cfg.sellRefundRatio;
                 SplashRadius = cfg.splashRadius;
                 SlowFactor = cfg.slowFactor;
                 SlowDuration = cfg.slowDuration + (Level - 1) * 0.5f;
+                ProjectileSpeed = cfg.projectileSpeed > 0.1f ? cfg.projectileSpeed : ((Type == TowerType.Mortar) ? 8f : 14f);
                 AttackType = cfg.attackType;
 
                 UpdateRangeIndicatorScale();
@@ -175,7 +181,7 @@ namespace TowerDefense.Towers
             bulletObj.transform.position = transform.position;
 
             Projectile proj = bulletObj.AddComponent<Projectile>();
-            float speed = (Type == TowerType.Mortar) ? 8f : 14f;
+            float speed = ProjectileSpeed;
 
             proj.Initialize(
                 Type,
@@ -200,6 +206,7 @@ namespace TowerDefense.Towers
             {
                 if (GameManager.Instance.SpendGold(UpgradeCost))
                 {
+                    TotalInvestedGold += UpgradeCost;
                     Level++;
                     ApplyConfigFromBalanceManager();
 
@@ -211,9 +218,14 @@ namespace TowerDefense.Towers
             return false;
         }
 
+        public int GetSellRefund()
+        {
+            return Mathf.RoundToInt(TotalInvestedGold * SellRefundRatio);
+        }
+
         public void Sell()
         {
-            int refund = Mathf.RoundToInt((BaseCost + (Level - 1) * UpgradeCost) * 0.7f);
+            int refund = GetSellRefund();
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.AddGold(refund);

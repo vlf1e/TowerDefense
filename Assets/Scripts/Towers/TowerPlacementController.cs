@@ -91,6 +91,9 @@ namespace TowerDefense.Towers
 
         public void StartPlacement(TowerType type)
         {
+            if (GameManager.Instance != null && (GameManager.Instance.CurrentState == GameState.GameOver || GameManager.Instance.CurrentState == GameState.Won))
+                return;
+
             DeselectTower();
 
             _placingType = type;
@@ -147,6 +150,12 @@ namespace TowerDefense.Towers
 
         private void Update()
         {
+            if (GameManager.Instance != null && (GameManager.Instance.CurrentState == GameState.GameOver || GameManager.Instance.CurrentState == GameState.Won))
+            {
+                if (_isPlacing) CancelPlacement();
+                return;
+            }
+
             if (_isPlacing)
             {
                 HandlePlacementInput();

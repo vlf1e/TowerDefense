@@ -91,13 +91,17 @@ namespace TowerDefense.Core
             if (CurrentState == GameState.Playing)
             {
                 CurrentState = GameState.Won;
+                Time.timeScale = 0f;
                 OnGameStateChanged?.Invoke(CurrentState);
             }
         }
 
         public void GameOver()
         {
+            if (CurrentState == GameState.GameOver || CurrentState == GameState.Won) return;
+
             CurrentState = GameState.GameOver;
+            Time.timeScale = 0f;
             OnGameStateChanged?.Invoke(CurrentState);
         }
 
